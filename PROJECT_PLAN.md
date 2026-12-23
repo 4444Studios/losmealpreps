@@ -211,7 +211,7 @@ This replaces the old build-phase plan. Each gap states what exists, what's miss
 - **E1. `astro.config.mjs`** — add `site: 'https://losmealpreps.com'`. No `base` (root-domain custom domain).
 - **E2. `public/CNAME`** — file containing `losmealpreps.com`. Configure DNS + "Enforce HTTPS" in repo Pages settings.
 - **E3. `.github/workflows/deploy.yml`** — build + deploy to GitHub Pages. Triggers: push to `main`, 6-hour cron, `workflow_dispatch`. See §9.
-- **E4. Wire `deploy_triggers` to a rebuild** — the table and the admin button already exist and do nothing. Either (a) a scheduled GitHub Action polls the table, or (b) simpler: the `DeployManager` button calls the GitHub `workflow_dispatch` API directly and the `deploy_triggers` table becomes just an audit log. Pick (b) unless there's a reason not to.
+- **E4. Auto-rebuild on content change — done (migration `0017`).** Statement-level triggers on the build-time tables (`meals`, `ingredients`, `ingredient_variants`, `custom_meal_config`, `site_settings`) call GitHub `repository_dispatch` (`content-changed`) via `pg_net`, using the token in `admin_secrets`. `deploy.yml` listens for it. Reason: `/meals/[slug]` is static but the menu fetches at runtime, so new meals 404'd until a rebuild — and GitHub disables the 6-hour cron after 60 days without commits. `deploy_triggers` is unused.
 - **E5. 404 page** — `src/pages/404.astro`.
 
 ### Group F — Auth (confirm scope before doing)

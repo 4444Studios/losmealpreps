@@ -238,7 +238,7 @@ Customer builder filters meals by `bundle.meal_type`; changing slot count or pro
 
 ### 5.5 Deploy
 
-`DeployManager` already exists. Per `PROJECT_PLAN.md` Gap E4, have its button call the GitHub `workflow_dispatch` API directly so a rebuild actually happens; the `deploy_triggers` insert stays as an audit log. After any admin save, the existing "changes go live on next build" messaging applies.
+Superseded: saves now trigger a rebuild automatically (migration `0017`, `PROJECT_PLAN.md` E4). New content is live ~1–2 min after a save; no Publish button needed.
 
 ---
 
